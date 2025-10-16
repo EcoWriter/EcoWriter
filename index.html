@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>EcoWriter — Comunicación B2B con IA (sin esfuerzo)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="EcoWriter convierte tus correos, notas y documentos internos en contenidos listos para LinkedIn, blog y newsletter. Presencia continua para empresas B2B sin departamento de comunicación." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuentes (Poppins + DM Serif Display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    /* Configuración Tailwind: colores vivos (naranja) + familias tipográficas */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Inter', 'Arial', 'sans-serif'],
+            display: ['DM Serif Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              50:  '#FFF8F1',
+              100: '#FFEAD5',
+              200: '#FDDCAB',
+              300: '#FBBF77',
+              400: '#F59E47',
+              500: '#F97316', /* principal naranja */
+              600: '#EA580C',
+              700: '#C2410C',
+              800: '#9A3412',
+              900: '#7C2D12'
+            },
+            ink: {
+              50: '#F8FAFC',
+              100: '#EFF4F8',
+              900: '#0F172A'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(15, 23, 42, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body { scroll-behavior: smooth; }
+    /* Gradiente del hero */
+    .hero-gradient {
+      background: radial-gradient(1200px 500px at 20% -10%, rgba(249,115,22,.20), transparent 60%),
+                  linear-gradient(135deg, #0B1220 0%, #141C2F 55%, #0B1220 100%);
+    }
+    /* Animación suave para tarjetas */
+    .lift:hover { transform: translateY(-3px); }
+    .lift { transition: transform .25s ease, box-shadow .25s ease; }
+    /* Patrón sutil para secciones claras */
+    .pattern {
+      background-image: radial-gradient(circle at 1px 1px, rgba(2,6,23,.07) 1px, transparent 0);
+      background-size: 12px 12px;
+    }
+  </style>
+</head>
+
+<body class="bg-ink-900 text-white font-sans antialiased">
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-ink-900/70 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/15 ring-1 ring-brand-500/30 shadow-soft">
+          <svg width="18" height="18" viewBox="0 0 24 24" class="text-brand-400"><path fill="currentColor" d="M3 5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2H3zM3 10h18v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </span>
+        <span class="font-semibold tracking-tight">EcoWriter</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-white/80">
+        <a href="#como-funciona" class="hover:text-white">Cómo funciona</a>
+        <a href="#diferenciales" class="hover:text-white">Diferenciales</a>
+        <a href="#sectores" class="hover:text-white">Sectores</a>
+        <a href="#caso-exito" class="hover:text-white">Caso de éxito</a>
+        <a href="#faq" class="hover:text-white">FAQ</a>
+      </nav>
+
+      <a href="mailto:alexpadrosoto@gmail.com" class="hidden md:inline-flex items-center gap-2 text-sm font-medium bg-white text-ink-900 px-4 py-2 rounded-xl hover:opacity-95 shadow-soft">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v1.2l10 5.8l10-5.8V6a2 2 0 0 0-2-2m0 5.4L12 15L4 9.4V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2z"/></svg>
+        Contacto
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO (degradado + imagen lateral recortada) -->
+  <section class="hero-gradient">
+    <div class="max-w-7xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-2 gap-10 items-center">
+      <!-- Texto -->
+      <div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 ring-1 ring-white/15 text-[11px] uppercase tracking-wider">
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-400"></span> IA para comunicación B2B
+        </span>
+        <h1 class="mt-5 text-4xl md:text-6xl leading-[1.05] font-display">
+          Convierte tu conocimiento interno en <span class="text-brand-400">contenido listo para publicar</span>.
+        </h1>
+        <p class="mt-5 text-lg md:text-xl text-white/85">
+          EcoWriter transforma correos, notas y documentos en publicaciones profesionales para LinkedIn, blog y newsletter. Presencia continua sin equipo de comunicación.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#como-funciona" class="inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-400 text-white px-6 py-3 rounded-xl font-medium shadow-soft">
+            Ver cómo funciona
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="m10 17l5-5l-5-5v10Z"/></svg>
+          </a>
+          <a href="mailto:alexpadrosoto@gmail.com" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 ring-1 ring-white/20 text-white px-6 py-3 rounded-xl font-medium">
+            Escríbeme: <span class="underline">alexpadrosoto@gmail.com</span>
+          </a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs text-white/80">
+          <div class="backdrop-blur bg-white/10 ring-1 ring-white/15 rounded-xl px-3 py-2">Tono profesional</div>
+          <div class="backdrop-blur bg-white/10 ring-1 ring-white/15 rounded-xl px-3 py-2">Listo para LinkedIn</div>
+          <div class="backdrop-blur bg-white/10 ring-1 ring-white/15 rounded-xl px-3 py-2">Ahorra horas/semana</div>
+          <div class="backdrop-blur bg-white/10 ring-1 ring-white/15 rounded-xl px-3 py-2">Contenido trazable</div>
+        </div>
+      </div>
+
+      <!-- Imagen lateral recortada -->
+      <div class="order-first md:order-last">
+        <div class="relative">
+          <div class="absolute -inset-4 rounded-[2.2rem] bg-brand-500/20 blur-2xl"></div>
+          <img
+            src="https://images.pexels.com/photos/7688102/pexels-photo-7688102.jpeg"
+            alt="Equipo B2B colaborando"
+            class="relative w-full h-[420px] md:h-[520px] object-cover rounded-[2rem] ring-1 ring-white/20 shadow-soft"
+            style="mask-image: radial-gradient(120% 120% at 120% 50%, transparent 40%, black 60%); -webkit-mask-image: radial-gradient(120% 120% at 120% 50%, transparent 40%, black 60%);"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona" class="bg-white text-ink-900">
+    <div class="max-w-7xl mx-auto px-4 py-20">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-display">Cómo funciona EcoWriter</h2>
+          <p class="mt-3 text-slate-600">Del caos de los correos y notas… a contenido claro, coherente y listo para publicar.</p>
+
+          <div class="mt-8 grid gap-5">
+            <div class="p-5 rounded-2xl border border-slate-200 lift bg-white">
+              <div class="flex items-start gap-4">
+                <div class="h-10 w-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-semibold">1</div>
+                <div>
+                  <h3 class="font-semibold">Sube tu material</h3>
+                  <p class="text-sm text-slate-600 mt-1">Email, notas de reunión, extractos de informes o un audio breve. Entendemos el contexto B2B.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200 lift bg-white">
+              <div class="flex items-start gap-4">
+                <div class="h-10 w-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-semibold">2</div>
+                <div>
+                  <h3 class="font-semibold">Elige el formato</h3>
+                  <p class="text-sm text-slate-600 mt-1">Post para LinkedIn, artículo de blog, newsletter o resumen ejecutivo.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200 lift bg-white">
+              <div class="flex items-start gap-4">
+                <div class="h-10 w-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-semibold">3</div>
+                <div>
+                  <h3 class="font-semibold">IA redacta con tu voz</h3>
+                  <p class="text-sm text-slate-600 mt-1">Aprende tu estilo, selecciona ideas clave y genera un borrador sólido y <em>trazable</em>.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200 lift bg-white">
+              <div class="flex items-start gap-4">
+                <div class="h-10 w-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-semibold">4</div>
+                <div>
+                  <h3 class="font-semibold">Revisa y publica</h3>
+                  <p class="text-sm text-slate-600 mt-1">Ajusta el tono si quieres y publica en un clic. Sugerimos el mejor momento.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <a href="mailto:alexpadrosoto@gmail.com" class="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-white px-5 py-3 rounded-xl font-medium shadow-soft">
+              Probar con mis documentos
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="m10 17l5-5l-5-5v10Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-3xl overflow-hidden shadow-soft ring-1 ring-slate-200 pattern bg-white">
+          <img
+            class="w-full h-full object-cover"
+            src="https://images.pexels.com/photos/12902877/pexels-photo-12902877.jpeg"
+            alt="Colaboración en laptop para crear contenidos"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIALES -->
+  <section id="diferenciales" class="relative">
+    <div class="absolute inset-0 -z-10">
+      <div class="h-full w-full opacity-20" style="background: radial-gradient(800px 400px at 70% 30%, #F97316aa, transparent 60%)"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-20">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl md:text-4xl font-display">Por qué EcoWriter es diferente</h2>
+        <p class="mt-3 text-white/85">No es “texto por texto”. Es <span class="font-semibold">tu conocimiento</span> convertido en reputación.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 lift">
+          <h3 class="font-semibold">Tono auténtico</h3>
+          <p class="mt-2 text-sm text-white/80">Aprendemos tu estilo para que suene a ti, no a un “robot genérico”.</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 lift">
+          <h3 class="font-semibold">Input real</h3>
+          <p class="mt-2 text-sm text-white/80">Correos, notas e informes: menos inventar, más aportar.</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 lift">
+          <h3 class="font-semibold">Trazabilidad</h3>
+          <p class="mt-2 text-sm text-white/80">Cita el origen de ideas y datos. Confianza y compliance.</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 lift">
+          <h3 class="font-semibold">Ahorro de tiempo</h3>
+          <p class="mt-2 text-sm text-white/80">Horas ganadas cada semana para lo importante: tus clientes.</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 lift">
+          <h3 class="font-semibold">Multi-canal</h3>
+          <p class="mt-2 text-sm text-white/80">LinkedIn, blog, newsletter y resúmenes ejecutivos en un flujo.</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 lift">
+          <h3 class="font-semibold">Listo para escalar</h3>
+          <p class="mt-2 text-sm text-white/80">De freelance a pymes industriales: plantillas y workflows a medida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORES -->
+  <section id="sectores" class="bg-white text-ink-900">
+    <div class="max-w-7xl mx-auto px-4 py-20">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl md:text-4xl font-display">¿Quién se beneficia más?</h2>
+        <p class="mt-3 text-slate-600">Empresas B2B de servicios que necesitan estar activas sin equipo de comunicación.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-4 gap-6">
+        <div class="rounded-2xl border border-slate-200 p-6 hover:shadow-soft transition lift">
+          <h3 class="font-semibold">Consultorías</h3>
+          <p class="mt-2 text-sm text-slate-600">Sostenibilidad, finanzas, RRHH, estrategia. De informe a post con valor real.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 hover:shadow-soft transition lift">
+          <h3 class="font-semibold">Tecnología B2B (SaaS)</h3>
+          <p class="mt-2 text-sm text-slate-600">Releases y casos de uso convertidos en historias que educan.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 hover:shadow-soft transition lift">
+          <h3 class="font-semibold">Industrial / Ingeniería</h3>
+          <p class="mt-2 text-sm text-slate-600">Proyectos y certificaciones en lenguaje claro y publicable.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 hover:shadow-soft transition lift">
+          <h3 class="font-semibold">Despachos y estudios</h3>
+          <p class="mt-2 text-sm text-slate-600">Legal, arquitectura, fiscalidad: rigor técnico con narrativa comprensible.</p>
+        </div>
+      </div>
+
+      <div class="mt-12 rounded-2xl bg-ink-900 text-white p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h3 class="text-xl font-semibold">¿Crees que encaja con tu negocio?</h3>
+          <p class="text-white/80">Cuéntame tu caso y te explico cómo validar EcoWriter en una semana.</p>
+        </div>
+        <a href="mailto:alexpadrosoto@gmail.com" class="inline-flex items-center gap-2 bg-white text-ink-900 px-5 py-3 rounded-xl font-medium shadow-soft">
+          Escríbeme: <span class="underline">alexpadrosoto@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASO DE ÉXITO (inventado, basado en insights del doc) -->
+  <section id="caso-exito" class="relative">
+    <div class="absolute inset-0 -z-10">
+      <div class="h-full w-full opacity-20" style="background: radial-gradient(700px 350px at 30% 70%, #F59E47bb, transparent 60%)"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-20">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="rounded-3xl overflow-hidden ring-1 ring-white/15 shadow-soft">
+          <img
+            src="https://images.pexels.com/photos/5622316/pexels-photo-5622316.jpeg"
+            alt="Reunión de revisión de resultados"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <div>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 ring-1 ring-white/15 text-[11px] uppercase tracking-wider">
+            Caso de éxito
+          </span>
+          <h2 class="mt-3 text-3xl md:text-4xl font-display">TechNova B2B — de la improvisación a la estrategia</h2>
+          <p class="mt-3 text-white/85">
+            Empresa SaaS con 18 empleados y sin equipo de comunicación. Publicaban de forma irregular y con tono demasiado comercial.
+            Implementaron EcoWriter para “reciclar” conocimiento interno (emails, changelogs, notas de consultoría) en contenidos educativos.
+          </p>
+
+          <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+            <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-4">
+              <p class="text-3xl font-semibold text-brand-400">+40%</p>
+              <p class="text-white/80">visibilidad en LinkedIn (90 días)</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-4">
+              <p class="text-3xl font-semibold text-brand-400">x3</p>
+              <p class="text-white/80">engagement medio por post</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-4">
+              <p class="text-3xl font-semibold text-brand-400">-8 h/sem</p>
+              <p class="text-white/80">tiempo de redacción</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-4">
+              <p class="text-3xl font-semibold text-brand-400">+27%</p>
+              <p class="text-white/80">leads cualificados (MQL)</p>
+            </div>
+          </div>
+
+          <ul class="mt-6 space-y-2 text-white/85 list-disc list-inside">
+            <li>Contenido educativo en lugar de autopromoción (insight recurrente en B2B).</li>
+            <li>Trazabilidad de fuentes para reforzar credibilidad.</li>
+            <li>Calendario de publicación y medición básica de resultados.</li>
+          </ul>
+
+          <div class="mt-8">
+            <a href="mailto:alexpadrosoto@gmail.com" class="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-white px-5 py-3 rounded-xl font-medium shadow-soft">
+              Quiero replicar este enfoque
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="m10 17l5-5l-5-5v10Z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-white text-ink-900">
+    <div class="max-w-7xl mx-auto px-4 py-20">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl md:text-4xl font-display">Preguntas frecuentes</h2>
+        <p class="mt-3 text-slate-600">Todo lo que quieres saber antes de probarlo.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-slate-200 p-6 lift bg-white">
+          <h3 class="font-semibold">¿Perderé autenticidad si usa IA?</h3>
+          <p class="mt-2 text-sm text-slate-600">No. EcoWriter aprende tu voz y parte de tu propio material. Tú validas el resultado final.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 lift bg-white">
+          <h3 class="font-semibold">¿Necesito equipo de marketing?</h3>
+          <p class="mt-2 text-sm text-slate-600">No. Está pensado para fundadores, consultores y pymes sin departamento de comunicación.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 lift bg-white">
+          <h3 class="font-semibold">¿Qué formatos genera?</h3>
+          <p class="mt-2 text-sm text-slate-600">LinkedIn, blog, newsletter y resúmenes ejecutivos. También variantes por canal.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 lift bg-white">
+          <h3 class="font-semibold">¿Cómo empiezo?</h3>
+          <p class="mt-2 text-sm text-slate-600">Escríbeme y validamos un piloto con tus documentos reales en menos de una semana.</p>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col md:flex-row md:items-center md:justify-between gap-4 rounded-2xl bg-ink-900 text-white p-8 md:p-10">
+        <div>
+          <h3 class="text-xl font-semibold">¿Listo para probar EcoWriter?</h3>
+          <p class="text-white/80">Sin formularios. Contacto directo por e-mail.</p>
+        </div>
+        <a href="mailto:alexpadrosoto@gmail.com" class="inline-flex items-center gap-2 bg-white text-ink-900 px-5 py-3 rounded-xl font-medium shadow-soft">
+          Escríbeme: <span class="underline">alexpadrosoto@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-10 text-sm text-white/70">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <p>© <span id="year"></span> EcoWriter — Comunicación B2B con IA.</p>
+        <p>Imágenes: Pexels (URLs proporcionadas).</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
